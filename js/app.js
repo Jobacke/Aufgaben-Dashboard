@@ -2,7 +2,7 @@
    Board · App-Dashboard — Application Logic & Interactive Features
    ========================================================================== */
 
-const APP_VERSION = '3.3.1';
+const APP_VERSION = '3.3.2';
 const APP_BUILD_DATE = '04.12.2026';
 
 const APPS = [
@@ -2256,7 +2256,10 @@ function initVersionDisplayAndUpdateCheck() {
       const data = await res.json();
       if (data.version && isVersionNewer(data.version, APP_VERSION)) {
         showUpdateAvailableBanner(data.version, data.notes || '');
-        if (manual) showToast(`Neue Version ${data.version} verfügbar!`);
+        if (manual) {
+          showToast(`Neue Version v${data.version} gefunden – wird geladen…`);
+          setTimeout(applyUpdateAndReload, 500);
+        }
       } else {
         if (updateBanner) updateBanner.hidden = true;
         if (manual) showToast(`Aufgaben-Board Version ${APP_VERSION} ist auf dem neuesten Stand ✓`);
@@ -2267,6 +2270,8 @@ function initVersionDisplayAndUpdateCheck() {
   }
 
   headerBadge?.addEventListener('click', () => checkRemoteVersion(true));
+  footerVer?.addEventListener('click', () => checkRemoteVersion(true));
+  if (footerVer) { footerVer.style.cursor = 'pointer'; footerVer.title = 'Tippen zum Prüfen & Laden neuer Versionen'; }
   footerBtn?.addEventListener('click', () => checkRemoteVersion(true));
   updateBanner?.addEventListener('click', applyUpdateAndReload);
 

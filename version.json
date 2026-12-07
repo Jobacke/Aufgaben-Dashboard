@@ -1,5 +1,5 @@
 {
-  "version": "3.3.1",
-  "date": "2026-12-05",
-  "notes": "Doppelten oberen Safe-Area-Rand im iOS-Vollbild-Overlay entfernt"
+  "version": "3.3.2",
+  "date": "2026-12-07",
+  "notes": "Klick auf die Versionsnummer prüft und übernimmt eine neuere Version sofort"
 }

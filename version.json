@@ -1,5 +1,5 @@
 {
-  "version": "3.4.1",
-  "date": "2026-12-25",
-  "notes": "Direkt-Wechsler zum neuen Welt-Board (welt.vjbackhaus.de) in der Kopfzeile ergänzt"
+  "version": "3.4.2",
+  "date": "2026-12-26",
+  "notes": "iPhone-Kopfzeile entzerrt: Board-Wechsler (Freizeit & Welt) in eigener sauberer Zeile über der Uhr ohne Überlappung"
 }

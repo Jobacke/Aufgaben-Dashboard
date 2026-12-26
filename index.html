@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=62" />
+  <link rel="stylesheet" href="css/style.css?v=63" />
   <link rel="stylesheet" href="css/lage.css?v=53" />
   <script>
     try {
@@ -48,7 +48,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <span class="brand-title">Aufgaben<span class="brand-title-suffix">-Board</span></span>
-            <span class="version-badge" id="app-version-badge" role="button" tabindex="0" title="Installierte Version (Tippen zum Prüfen &amp; Laden von Updates)">v3.4.1</span>
+            <span class="version-badge" id="app-version-badge" role="button" tabindex="0" title="Installierte Version (Tippen zum Prüfen &amp; Laden von Updates)">v3.4.2</span>
           </div>
           <span class="brand-subtitle">vjbackhaus.de Ecosystem</span>
         </div>
@@ -90,8 +90,8 @@
         </div>
       </div>
 
-      <!-- Right Controls: Freizeit-Wechsel, Live Status, View Mode, Theme -->
-      <div class="top-actions">
+      <!-- Board-Wechsler (eigene saubere Zeile am iPhone, inline am Mac) -->
+      <nav class="board-switch-group" aria-label="Zwischen Boards wechseln">
         <a href="https://freizeit.vjbackhaus.de/" class="freizeit-switch-pill" id="freizeit-switch-pill" title="Zum Freizeit-Board wechseln">
           <img src="icons/freizeit.png?v=3" alt="" class="freizeit-switch-icon" />
           <span>Freizeit</span>
@@ -101,6 +101,10 @@
           <img src="icons/welt-board.svg" alt="" class="welt-switch-icon" />
           <span>Welt</span>
         </a>
+      </nav>
+
+      <!-- Right Controls: Live Status, View Mode, Theme -->
+      <div class="top-actions">
 
         <button type="button" class="status-pill" id="ping-all-btn" title="Live-Erreichbarkeit aller Apps prüfen">
           <span class="status-dot online" id="global-status-dot"></span>
@@ -248,7 +252,7 @@
 
     <!-- App Footer with Version & Build Info -->
     <footer class="dashboard-footer">
-      <span>Aufgaben-Board · <strong id="footer-version">Version 3.4.1</strong></span>
+      <span>Aufgaben-Board · <strong id="footer-version">Version 3.4.2</strong></span>
       <span>·</span>
       <span id="footer-date">Stand 04.12.2026</span>
       <span>·</span>
@@ -519,7 +523,7 @@
   <!-- Toast Notification -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <script src="js/app.js?v=69"></script>
+  <script src="js/app.js?v=70"></script>
   <script src="js/stadionuhr.js?v=66"></script>
   <script src="js/lage.js?v=55"></script>
 </body>

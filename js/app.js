@@ -2,7 +2,7 @@
    Board · App-Dashboard — Application Logic & Interactive Features
    ========================================================================== */
 
-const APP_VERSION = '3.4.3';
+const APP_VERSION = '3.4.4';
 const APP_BUILD_DATE = '01.01.2027';
 
 const APPS = [
@@ -19,6 +19,7 @@ const APPS = [
     border: 'rgba(255, 42, 92, 0.45)',
     contrast: 'light',
     bentoWide: true,
+    openDirect: true,
     description: 'Persönliche Dienstplanung für den Rettungsdienst mit CareMan-Sync, Dienstplan-Statistiken, Einsatzdokumentation und Kalender-Export.',
     telemetry: 'CareMan Autopilot & Cloud-Sync aktiv',
     quickActions: [
@@ -989,6 +990,13 @@ function triggerAppLaunch(appId, customUrl = null, forceMode = null) {
 
   recordAppUsage(app);
 
+  /* Apps mit openDirect (z. B. Dienstplanung) immer direkt im Browser öffnen statt im iOS-Iframe, damit der lokale Tresor dauerhaft erhalten bleibt */
+  if (app.openDirect) {
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    showToast(`Öffne ${app.title} direkt…`);
+    return;
+  }
+
   /* In iOS Home-Screen / Standalone mode, always open inside the Cockpit shell so the user has the "‹ Board" back bar and never gets trapped without a back button */
   if (mode === 'cockpit' || isStandalonePWA()) {
     openCockpit(appId, targetUrl);
@@ -1019,6 +1027,14 @@ function recordAppUsage(app) {
 function openCockpit(appId, customUrl = null) {
   const app = APPS.find((a) => a.id === appId);
   if (!app) return;
+
+  if (app.openDirect) {
+    const directUrl = customUrl || app.url;
+    recordAppUsage(app);
+    window.open(directUrl, '_blank', 'noopener,noreferrer');
+    showToast(`Öffne ${app.title} direkt…`);
+    return;
+  }
 
   state.activeCockpitAppId = app.id;
   recordAppUsage(app);

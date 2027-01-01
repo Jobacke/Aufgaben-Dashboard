@@ -1,5 +1,5 @@
 {
-  "version": "3.4.3",
+  "version": "3.4.4",
   "date": "2027-01-01",
-  "notes": "App-Eintrag & Kopfzeile von Schichttagebuch in Dienstplanung umbenannt"
+  "notes": "Dienstplanung öffnet jetzt immer direkt unter schicht.vjbackhaus.de statt im iOS-Iframe"
 }

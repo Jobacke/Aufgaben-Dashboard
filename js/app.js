@@ -2,13 +2,13 @@
    Board · App-Dashboard — Application Logic & Interactive Features
    ========================================================================== */
 
-const APP_VERSION = '3.4.2';
-const APP_BUILD_DATE = '04.12.2026';
+const APP_VERSION = '3.4.3';
+const APP_BUILD_DATE = '01.01.2027';
 
 const APPS = [
   {
     id: 'schichttagebuch',
-    title: 'Schichttagebuch',
+    title: 'Dienstplanung',
     domain: 'schicht.vjbackhaus.de',
     url: 'https://schicht.vjbackhaus.de/',
     icon: 'icons/schichttagebuch.png',
@@ -19,13 +19,13 @@ const APPS = [
     border: 'rgba(255, 42, 92, 0.45)',
     contrast: 'light',
     bentoWide: true,
-    description: 'Persönliches Schichttagebuch für den Rettungsdienst mit CareMan-Sync, Dienstplan-Statistiken, Einsatzdokumentation und Kalender-Export.',
+    description: 'Persönliche Dienstplanung für den Rettungsdienst mit CareMan-Sync, Dienstplan-Statistiken, Einsatzdokumentation und Kalender-Export.',
     telemetry: 'CareMan Autopilot & Cloud-Sync aktiv',
     quickActions: [
       { label: '📅 Dienstplan', url: 'https://schicht.vjbackhaus.de/journal' },
       { label: '⚡ CareMan Sync', url: 'https://schicht.vjbackhaus.de/?abruf=1' }
     ],
-    keywords: 'schichtbuch dienstplan rettungsdienst arbeit schichten careman kalender urlaub überstunden'
+    keywords: 'dienstplanung schichttagebuch schichtbuch dienstplan rettungsdienst arbeit schichten careman kalender urlaub überstunden'
   },
   {
     id: 'wissen',

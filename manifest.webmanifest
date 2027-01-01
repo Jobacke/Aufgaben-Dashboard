@@ -1,7 +1,7 @@
 {
   "name": "Aufgaben-Board",
   "short_name": "Aufgaben",
-  "description": "Zentrales Command-Center für Notizen, Schichttagebuch, Mopped, Gesundheit, ZNA-Navi, Analytics und Wissen.",
+  "description": "Zentrales Command-Center für Notizen, Dienstplanung, Mopped, Gesundheit, ZNA-Navi, Analytics und Wissen.",
   "lang": "de-DE",
   "start_url": "./",
   "scope": "./",

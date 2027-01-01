@@ -2,7 +2,7 @@
    Board · App-Dashboard — Application Logic & Interactive Features
    ========================================================================== */
 
-const APP_VERSION = '3.4.4';
+const APP_VERSION = '3.4.5';
 const APP_BUILD_DATE = '01.01.2027';
 
 const APPS = [
@@ -20,6 +20,7 @@ const APPS = [
     contrast: 'light',
     bentoWide: true,
     openDirect: true,
+    cacheBustParam: 'appv',
     description: 'Persönliche Dienstplanung für den Rettungsdienst mit CareMan-Sync, Dienstplan-Statistiken, Einsatzdokumentation und Kalender-Export.',
     telemetry: 'CareMan Autopilot & Cloud-Sync aktiv',
     quickActions: [
@@ -976,6 +977,19 @@ function isStandalonePWA() {
          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 }
 
+function buildDirectLaunchUrl(app, rawUrl) {
+  const base = rawUrl || app.url;
+  if (!app.cacheBustParam) return base;
+  try {
+    const parsed = new URL(base);
+    parsed.searchParams.set(app.cacheBustParam, String(Date.now()));
+    return parsed.toString();
+  } catch {
+    const sep = base.includes('?') ? '&' : '?';
+    return `${base}${sep}${app.cacheBustParam}=${Date.now()}`;
+  }
+}
+
 function triggerAppLaunch(appId, customUrl = null, forceMode = null) {
   const app = APPS.find((a) => a.id === appId);
   if (!app) return;
@@ -992,7 +1006,7 @@ function triggerAppLaunch(appId, customUrl = null, forceMode = null) {
 
   /* Apps mit openDirect (z. B. Dienstplanung) immer direkt im Browser öffnen statt im iOS-Iframe, damit der lokale Tresor dauerhaft erhalten bleibt */
   if (app.openDirect) {
-    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    window.open(buildDirectLaunchUrl(app, targetUrl), '_blank', 'noopener,noreferrer');
     showToast(`Öffne ${app.title} direkt…`);
     return;
   }
@@ -1029,7 +1043,7 @@ function openCockpit(appId, customUrl = null) {
   if (!app) return;
 
   if (app.openDirect) {
-    const directUrl = customUrl || app.url;
+    const directUrl = buildDirectLaunchUrl(app, customUrl || app.url);
     recordAppUsage(app);
     window.open(directUrl, '_blank', 'noopener,noreferrer');
     showToast(`Öffne ${app.title} direkt…`);

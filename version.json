@@ -1,5 +1,5 @@
 {
-  "version": "3.4.4",
+  "version": "3.4.5",
   "date": "2027-01-01",
-  "notes": "Dienstplanung öffnet jetzt immer direkt unter schicht.vjbackhaus.de statt im iOS-Iframe"
+  "notes": "Direktstart von Dienstplanung umgeht Safari-View-Cache per ?appv-Parameter"
 }
